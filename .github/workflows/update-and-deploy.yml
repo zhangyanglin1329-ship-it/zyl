@@ -20,6 +20,11 @@ on:
     - cron: "17 22 * * *"
     # 23:17 UTC = 07:17 Asia/Shanghai (next calendar day)
     - cron: "17 23 * * *"
+    # Morning compensation checks after the primary overnight window.
+    # 01:47 UTC = 09:47 Asia/Shanghai
+    - cron: "47 1 * * *"
+    # 02:47 UTC = 10:47 Asia/Shanghai
+    - cron: "47 2 * * *"
 
 permissions:
   contents: write
@@ -84,4 +89,3 @@ jobs:
       - name: Mark failed NAV refresh
         if: ${{ steps.nav_refresh.outcome == 'failure' }}
         run: exit 1
-
